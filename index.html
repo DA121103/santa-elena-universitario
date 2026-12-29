@@ -130,17 +130,14 @@
   }
   .nav-social a:hover, .nav-social a:focus-visible{border-color:var(--gold);color:var(--gold-bright);}
 
-  .wa-float{
-    position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25D366;
-    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);
-    z-index:80;transition:transform .15s ease;
+  .footer-wa{
+    display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;
+    font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    font-size:.82rem;padding:10px 18px;border-radius:30px;text-decoration:none;
+    box-shadow:0 10px 26px -10px rgba(0,0,0,.5);transition:transform .15s ease,filter .15s ease;
   }
-  .wa-float:hover{transform:scale(1.07);}
-  .wa-float svg{width:29px;height:29px;fill:#fff;}
-  @media (max-width:600px){
-    .wa-float{right:16px;bottom:16px;width:50px;height:50px;}
-    .wa-float svg{width:25px;height:25px;}
-  }
+  .footer-wa:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  .footer-wa svg{width:18px;height:18px;fill:#fff;flex-shrink:0;}
 
   .btn{
     display:inline-flex;align-items:center;gap:8px;
@@ -201,8 +198,17 @@
     padding-bottom:clamp(36px,5vw,64px);
     padding-top:110px;
   }
-  .hero-badge-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+  .hero-badge-row{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px;}
   .hero-badge-row img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));}
+  .hero-badge-text{display:flex;flex-direction:column;gap:7px;}
+  .hero-pill{
+    display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+    font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+    font-size:.68rem;color:var(--ink);background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);padding:5px 11px;border-radius:30px;
+    backdrop-filter:blur(2px);
+  }
+  .hero-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green-bright);flex-shrink:0;box-shadow:0 0 0 3px rgba(74,155,110,.25);}
   .hero h1{
     font-size:clamp(2.9rem,7.6vw,6.2rem);
     color:var(--white);
@@ -220,6 +226,30 @@
     text-shadow:0 2px 14px rgba(0,0,0,.4);
   }
   .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:30px;}
+
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:44px;
+    background:rgba(10,16,32,.42);border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius);backdrop-filter:blur(3px);max-width:fit-content;
+  }
+  .hero-stat{padding:16px 28px;border-right:1px solid rgba(255,255,255,.12);}
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat b{display:block;font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:.02em;color:var(--gold-bright);}
+  .hero-stat span{display:block;font-family:'Barlow Condensed';font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);margin-top:2px;}
+  @media (max-width:560px){
+    .hero-stat{padding:12px 16px;}
+    .hero-stat b{font-size:1.5rem;}
+  }
+
+  .hero-scroll{
+    position:absolute;right:clamp(20px,4vw,48px);bottom:26px;z-index:2;
+    display:flex;align-items:center;gap:9px;
+    font-family:'Barlow Condensed';font-weight:600;text-transform:uppercase;letter-spacing:.12em;
+    font-size:.7rem;color:var(--ink-dim);text-decoration:none;
+  }
+  .hero-scroll svg{width:14px;height:14px;animation:heroBounce 1.6s ease-in-out infinite;}
+  @keyframes heroBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+  @media (max-width:700px){ .hero-scroll{display:none;} }
 
   .hero-ticker{
     position:relative;z-index:2;
@@ -775,6 +805,19 @@
   @media (max-width:860px){ .gallery-grid{grid-template-columns:repeat(3,1fr);} }
   @media (max-width:600px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
 
+  .gal-tabs{
+    display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px;padding:0 0 28px;
+    border-bottom:1px solid var(--line);
+  }
+  .gal-tab{
+    font-family:'Barlow Condensed';font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+    font-size:.82rem;color:var(--ink-dim);background:rgba(255,255,255,.04);
+    border:1px solid var(--line);padding:9px 18px;border-radius:30px;cursor:pointer;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .gal-tab:hover{color:var(--ink);border-color:var(--ink-faint);}
+  .gal-tab.active{background:var(--gold);color:var(--navy-950);border-color:var(--gold);}
+
   /* ---------- Archivo ---------- */
   .archive-strip{
     display:flex;gap:18px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;
@@ -983,10 +1026,6 @@
   </div>
 </header>
 
-<a class="wa-float" href="https://wa.me/59898216375" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" title="WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.29 4.9L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.72 14.15c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.3-1.62-.59-2.84-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.38.24-.27.53-.33.71-.33h.51c.16 0 .38-.02.59.45.24.55.81 1.9.88 2.04.07.14.11.3.02.48-.09.19-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.27.38-.22.63-.13.26.09 1.63.77 1.91.91.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
-</a>
-
 <div id="view-home">
 <section class="hero">
   <div class="hero-bg"></div>
@@ -994,7 +1033,10 @@
   <div class="hero-inner container">
     <div class="hero-badge-row">
       <img src="escudo-santa-elena-universitario.png" alt="" loading="lazy">
-      <span class="kicker">Club Santa Elena Universitario</span>
+      <div class="hero-badge-text">
+        <span class="kicker">Club Santa Elena Universitario</span>
+        <span class="hero-pill">Liga Universitaria de Deportes</span>
+      </div>
     </div>
     <h1>Un solo<br><em>escudo.</em></h1>
     <p class="hero-sub">Novedades, resultados, fotos y todo lo que pasa adentro y afuera de la cancha. Un lugar para los jugadores y para la hinchada.</p>
@@ -1002,7 +1044,16 @@
       <a href="#fixture" class="btn btn-gold">Ver el fixture</a>
       <a href="#categorias" class="link-arrow">Ver categorías</a>
     </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b class="tabnum">2010</b><span>Fundación</span></div>
+      <div class="hero-stat"><b class="tabnum">7</b><span>Categorías</span></div>
+      <div class="hero-stat"><b class="tabnum">4x</b><span>Campeón</span></div>
+    </div>
   </div>
+  <a href="#fixture" class="hero-scroll">
+    Descubrí más
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
 </section>
 
 <section id="fixture">
@@ -1317,14 +1368,14 @@
       <a href="#" class="link-arrow" onclick="showGaleria(); return false;">Ver todas</a>
     </div>
     <div class="gallery-grid">
-      <div class="g-item"><img src="jugador-del-plantel-sonriendo-junto-al-a.jpg" alt="Jugador del plantel sonriendo junto al arco" loading="lazy"></div>
-      <div class="g-item"><img src="grupo-de-jugadores-haciendo-bromas-antes.jpg" alt="Grupo de jugadores haciendo bromas antes del entrenamiento" loading="lazy"></div>
-      <div class="g-item"><img src="tres-jugadores-posando-entre-risas.jpg" alt="Tres jugadores posando entre risas" loading="lazy"></div>
-      <div class="g-item"><img src="jugadores-jugando-con-la-pelota-antes-de.jpg" alt="Jugadores jugando con la pelota antes del entrenamiento" loading="lazy"></div>
-      <div class="g-item"><img src="jugador-cabeceando-la-pelota.jpg" alt="Jugador cabeceando la pelota" loading="lazy"></div>
-      <div class="g-item"><img src="jugadores-picando-la-pelota-en-el-entren.jpg" alt="Jugadores picando la pelota en el entrenamiento" loading="lazy"></div>
-      <div class="g-item"><img src="cuerpo-tecnico-observando-el-partido.jpg" alt="Cuerpo técnico observando el partido" loading="lazy"></div>
-      <div class="g-item"><img src="jugador-disputando-la-pelota-ante-un-riv.jpg" alt="Jugador disputando la pelota ante un rival" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-01.jpg" alt="Hinchas compartiendo un mate antes del partido" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-04.jpg" alt="Jugador de Mayores en la entrada en calor" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-07.jpg" alt="Cuerpo técnico anotando durante el partido" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-08.jpg" alt="Disputa de la pelota en el partido de Mayores" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-10.jpg" alt="El plantel de Mayores en la previa del partido" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-11.jpg" alt="Festejo de un jugador de Santa Elena" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-12.jpg" alt="Jugador de Santa Elena rematando al arco" loading="lazy"></div>
+      <div class="g-item"><img src="mayores-vs-urunday-8vos-17.jpg" alt="Jugadores cruzando palabras tras una jugada" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -1407,6 +1458,10 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Club Santa Elena Universitario</span>
+      <a class="footer-wa" href="https://wa.me/59898216375" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.29 4.9L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.72 14.15c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.3-1.62-.59-2.84-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.38.24-.27.53-.33.71-.33h.51c.16 0 .38-.02.59.45.24.55.81 1.9.88 2.04.07.14.11.3.02.48-.09.19-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.27.38-.22.63-.13.26.09 1.63.77 1.91.91.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+        Escribinos por WhatsApp
+      </a>
     </div>
   </div>
 </footer>
@@ -2097,6 +2152,201 @@
 
   <section>
     <div class="container">
+      <div class="gal-tabs" id="galTabs">
+        <button type="button" class="gal-tab active" data-cat="todos" onclick="filterGaleria('todos')">Todos</button>
+        <button type="button" class="gal-tab" data-cat="mayores" onclick="filterGaleria('mayores')">Fútbol Mayores</button>
+        <button type="button" class="gal-tab" data-cat="sub20" onclick="filterGaleria('sub20')">Fútbol Sub 20</button>
+        <button type="button" class="gal-tab" data-cat="sub18" onclick="filterGaleria('sub18')">Fútbol Sub 18</button>
+        <button type="button" class="gal-tab" data-cat="femenino" onclick="filterGaleria('femenino')">Fútbol Femenino</button>
+        <button type="button" class="gal-tab" data-cat="handball" onclick="filterGaleria('handball')">Handball Femenino</button>
+        <button type="button" class="gal-tab" data-cat="reserva" onclick="filterGaleria('reserva')">Fútbol Reserva</button>
+        <button type="button" class="gal-tab" data-cat="otras" onclick="filterGaleria('otras')">Otras</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="mayores">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Mayores &middot; 25/11/26 &middot; Copa de Campeones, 8vos de Final</span>
+          <h2 style="margin:0;">vs Urunday Universitario</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-01.jpg" alt="Hinchas compartiendo un mate antes del partido" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-02.jpg" alt="Jugador de Mayores en la entrada en calor" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-03.jpg" alt="Jugador de Mayores en la entrada en calor" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-04.jpg" alt="Jugador de Mayores en la entrada en calor" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-05.jpg" alt="Jugador de Mayores en la entrada en calor" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-06.jpg" alt="Jugador de Mayores en la entrada en calor" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-07.jpg" alt="Cuerpo técnico anotando durante el partido" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-08.jpg" alt="Disputa de la pelota en el partido de Mayores" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-09.jpg" alt="Jugador de Santa Elena encarando con la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-10.jpg" alt="El plantel de Mayores en la previa del partido" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-11.jpg" alt="Festejo de un jugador de Santa Elena" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-12.jpg" alt="Jugador de Santa Elena rematando al arco" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-13.jpg" alt="Jugador de Santa Elena conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-14.jpg" alt="Jugador de Santa Elena saliendo con la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-15.jpg" alt="Jugador de Santa Elena protegiendo la pelota ante un rival" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-16.jpg" alt="Jugador de Santa Elena acomodándose los botines" loading="lazy"></div>
+        <div class="g-item"><img src="mayores-vs-urunday-8vos-17.jpg" alt="Jugadores cruzando palabras tras una jugada" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="sub20">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Sub 20 &middot; Copa de Campeones, 4tos de Final</span>
+          <h2 style="margin:0;">vs Maristas</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="sub20-vs-maristas-copa-01.jpg" alt="Disputa de la pelota en el partido de Sub 20" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-02.jpg" alt="Jugador de Sub 20 a punto de sacar de lateral" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-03.jpg" alt="Jugador de Sub 20 pateando un tiro libre" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-04.jpg" alt="Jugador de Sub 20 pateando un tiro libre" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-05.jpg" alt="Jugador de Sub 20 conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-06.jpg" alt="Jugador de Sub 20 avanzando con el balón" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-07.jpg" alt="El capitán de Sub 20 conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-08.jpg" alt="Jugadores de Sub 20 y de Maristas trotando juntos" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-09.jpg" alt="Disputa de la pelota en el partido de Sub 20" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-10.jpg" alt="Hinchas de Santa Elena alentando con banderas" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-11.jpg" alt="Disputa de la pelota en el partido de Sub 20" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-12.jpg" alt="Jugadores de Sub 20 y de Maristas cruzándose en la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-13.jpg" alt="Arquero de Sub 20 con la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="sub20-vs-maristas-copa-14.jpg" alt="El plantel de Sub 20 festejando tras el partido" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="sub18">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Sub 18</span>
+          <h2 style="margin:0;">Sub 18 en acción</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="sub18-01.jpg" alt="Jugador de Sub 18 mirando hacia la jugada" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-02.jpg" alt="Jugador de Sub 18 corriendo sobre un rival caído" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-03.jpg" alt="Jugador de Sub 18 trotando en la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-04.jpg" alt="Jugador de Sub 18 de espaldas con el número en la camiseta" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-05.jpg" alt="Jugador de Sub 18 caminando por la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-06.jpg" alt="Jugador de Sub 18 avanzando con la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-07.jpg" alt="Jugador de Sub 18 caminando concentrado" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-08.jpg" alt="Jugador de Sub 18 mirando hacia un costado" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-09.jpg" alt="Jugador de Sub 18 en movimiento durante el partido" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-10.jpg" alt="Jugador de Sub 18 conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-11.jpg" alt="Jugador de Sub 18 mirando hacia la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-12.jpg" alt="Jugador de Sub 18 observando el juego entre compañeros" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-13.jpg" alt="Jugador de Sub 18 de espaldas con el nombre del sponsor" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-14.jpg" alt="Jugador de Sub 18 caminando en la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-15.jpg" alt="Jugador de Sub 18 observando una jugada" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-16.jpg" alt="Jugador de Sub 18 mirando hacia adelante" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-17.jpg" alt="Jugador de Sub 18 acelerando en carrera" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-18.jpg" alt="Jugador de Sub 18 con la mirada atenta al juego" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-19.jpg" alt="Jugador de Sub 18 de espaldas con el número en la camiseta" loading="lazy"></div>
+        <div class="g-item"><img src="sub18-20.jpg" alt="Jugador de Sub 18 corriendo durante el partido" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="femenino">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Fútbol Femenino &middot; 2026</span>
+          <h2 style="margin:0;">La Femenina en acción</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="futbol-femenino-2026-01.jpg" alt="Jugadoras de Fútbol Femenino chocando las manos en el aire" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-02.jpg" alt="Jugadora de Fútbol Femenino en movimiento" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-03.jpg" alt="Jugadora de Fútbol Femenino conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-04.jpg" alt="Jugadora de Fútbol Femenino disputando una pelota dividida" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-05.jpg" alt="Jugadora de Fútbol Femenino encarando a una rival" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-06.jpg" alt="Jugadora de Fútbol Femenino rematando al arco" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-07.jpg" alt="Jugadora de Fútbol Femenino festejando un gol" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-08.jpg" alt="Jugadora de Fútbol Femenino conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-09.jpg" alt="Jugadora de Fútbol Femenino en el mediocampo" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-10.jpg" alt="Disputa de la pelota entre jugadoras rivales" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2026-11.jpg" alt="Jugadora de Fútbol Femenino avanzando con la pelota" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="femenino">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Fútbol Femenino &middot; 2025</span>
+          <h2 style="margin:0;">Temporada 2025</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="futbol-femenino-2025-01.jpg" alt="Dos jugadoras festejando un gol con un choque de manos" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-02.jpg" alt="Jugadora de Fútbol Femenino de espaldas contra el cielo" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-03.jpg" alt="Jugadora de Fútbol Femenino sentada en el banco de suplentes" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-04.jpg" alt="Jugadora de Fútbol Femenino rematando al arco" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-05.jpg" alt="Jugadora de Fútbol Femenino encarando a una rival" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-06.jpg" alt="Jugadora de Fútbol Femenino festejando con los brazos en alto" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-07.jpg" alt="Jugadora de Fútbol Femenino definiendo ante la arquera rival" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-08.jpg" alt="Jugadora de Fútbol Femenino conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-09.jpg" alt="Jugadora de Fútbol Femenino pateando un tiro libre" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-10.jpg" alt="Disputa de la pelota entre jugadoras rivales" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-11.jpg" alt="Jugadora de Fútbol Femenino encarando a una rival" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-12.jpg" alt="Jugadora de Fútbol Femenino disputando la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-13.jpg" alt="El plantel de Fútbol Femenino entrando a la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-14.jpg" alt="Arquera abrazando a una compañera tras el partido" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-15.jpg" alt="Jugadora de Fútbol Femenino conduciendo la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-16.jpg" alt="Jugadora de Fútbol Femenino despejando la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-17.jpg" alt="Disputa de una pelota dividida" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-18.jpg" alt="Jugadora de Fútbol Femenino festejando un gol" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-19.jpg" alt="Jugadora de Fútbol Femenino encarando a una rival" loading="lazy"></div>
+        <div class="g-item"><img src="futbol-femenino-2025-20.jpg" alt="Disputa de la pelota cerca del área" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="handball">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Handball Femenino</span>
+          <h2 style="margin:0;">Handball en acción</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="handball-femenino-01.jpg" alt="Jugadora de handball saltando a celebrar" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-02.jpg" alt="Jugadora de handball en posición defensiva" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-03.jpg" alt="Jugadora de handball concentrada antes de una jugada" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-04.jpg" alt="Entrenador dando indicaciones con la planilla en mano" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-05.jpg" alt="Jugadora de handball mirando hacia la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-06.jpg" alt="Entrenador conversando con las jugadoras en el banco" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-07.jpg" alt="Jugadora de handball de espaldas con la pelota desenfocada" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-08.jpg" alt="Jugadora de handball de espaldas mirando hacia arriba" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-09.jpg" alt="Jugadora de handball con gesto de sorpresa" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-10.jpg" alt="Jugadora de handball lanzando la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-11.jpg" alt="Jugadora de handball en posición de marca junto al arco" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-12.jpg" alt="Jugadora de handball trotando en la cancha" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-13.jpg" alt="Jugadora de handball con la pelota en alto" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-14.jpg" alt="Jugadora de handball de espaldas con las manos en la cintura" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-15.jpg" alt="Jugadora de handball en pleno lanzamiento" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-16.jpg" alt="Jugadora de handball de perfil con la pelota en alto" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-17.jpg" alt="Arquera de handball lanzando la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-18.jpg" alt="Jugadora de handball caminando con la pelota" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-19.jpg" alt="Jugadora de handball lanzando con decisión" loading="lazy"></div>
+        <div class="g-item"><img src="handball-femenino-20.jpg" alt="Jugadora de handball con la pelota en movimiento" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="reserva">
+    <div class="container">
       <div class="section-head" style="margin-bottom:20px;">
         <div>
           <span class="kicker" style="display:block;margin-bottom:4px;">Reserva &middot; 15/5/26</span>
@@ -2124,7 +2374,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-cat="otras">
     <div class="container">
       <div class="section-head" style="margin-bottom:20px;">
         <h2 style="margin:0;">Otras</h2>
@@ -2270,6 +2520,16 @@
     hideAllViews();
     document.getElementById('view-galeria').style.display = 'block';
     window.scrollTo(0, 0);
+  }
+  function filterGaleria(cat){
+    var sections = document.querySelectorAll('#view-galeria section[data-cat]');
+    sections.forEach(function(sec){
+      sec.style.display = (cat === 'todos' || sec.getAttribute('data-cat') === cat) ? '' : 'none';
+    });
+    var tabs = document.querySelectorAll('#galTabs .gal-tab');
+    tabs.forEach(function(tab){
+      tab.classList.toggle('active', tab.getAttribute('data-cat') === cat);
+    });
   }
   function showDirectiva(){
     document.getElementById('view-home').style.display = 'none';
