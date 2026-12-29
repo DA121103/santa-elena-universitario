@@ -187,6 +187,17 @@
   @media (max-width:768px){
     .hero-bg{background-position:58% center;}
   }
+  .hero-bg.collage{
+    overflow:hidden;background:var(--navy-950);filter:none;
+    display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(4,1fr);gap:2px;
+  }
+  .hero-bg.collage .tile{
+    background-size:cover;background-position:center;
+    filter:grayscale(.3) saturate(.65) brightness(.58) contrast(1.1);
+  }
+  @media (max-width:768px){
+    .hero-bg.collage{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(8,1fr);}
+  }
   .hero-scrim{
     position:absolute;inset:0;
     background:
@@ -1028,7 +1039,48 @@
 
 <div id="view-home">
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg collage">
+    <div class="tile" style="background-image:url('primeros-planteles-del-club-a-lo-largo-d.jpg')"></div>
+    <div class="tile" style="background-image:url('mayores-vs-urunday-8vos-01.jpg')"></div>
+    <div class="tile" style="background-image:url('sub20-vs-maristas-copa-02.jpg')"></div>
+    <div class="tile" style="background-image:url('futbol-femenino-2026-02.jpg')"></div>
+    <div class="tile" style="background-image:url('handball-femenino-03.jpg')"></div>
+    <div class="tile" style="background-image:url('sub18-02.jpg')"></div>
+    <div class="tile" style="background-image:url('reserva-vs-old-ivy-01.jpg')"></div>
+    <div class="tile" style="background-image:url('plantel-de-mayores-en-2016.jpg')"></div>
+    <div class="tile" style="background-image:url('mayores-vs-urunday-8vos-04.jpg')"></div>
+    <div class="tile" style="background-image:url('sub20-vs-maristas-copa-05.jpg')"></div>
+    <div class="tile" style="background-image:url('jugadores-del-club-en-2017.jpg')"></div>
+    <div class="tile" style="background-image:url('futbol-femenino-2025-04.jpg')"></div>
+    <div class="tile" style="background-image:url('handball-femenino-08.jpg')"></div>
+    <div class="tile" style="background-image:url('plantel-campeon-de-la-divisional-d-en-20.jpg')"></div>
+    <div class="tile" style="background-image:url('sub18-08.jpg')"></div>
+    <div class="tile" style="background-image:url('mayores-vs-urunday-8vos-08.jpg')"></div>
+    <div class="tile" style="background-image:url('reserva-vs-old-ivy-04.jpg')"></div>
+    <div class="tile" style="background-image:url('plantel-campeon-de-la-divisional-e-en-20.jpg')"></div>
+    <div class="tile" style="background-image:url('sub20-vs-maristas-copa-07.jpg')"></div>
+    <div class="tile" style="background-image:url('futbol-femenino-2026-06.jpg')"></div>
+    <div class="tile" style="background-image:url('festejo-de-un-plantel-campeon-de-santa-e.jpg')"></div>
+    <div class="tile" style="background-image:url('handball-femenino-12.jpg')"></div>
+    <div class="tile" style="background-image:url('sub18-13.jpg')"></div>
+    <div class="tile" style="background-image:url('mayores-vs-urunday-8vos-11.jpg')"></div>
+    <div class="tile" style="background-image:url('plantel-campeon-de-la-divisional-f-en-20.jpg')"></div>
+    <div class="tile" style="background-image:url('sub20-vs-maristas-copa-09.jpg')"></div>
+    <div class="tile" style="background-image:url('futbol-femenino-2025-07.jpg')"></div>
+    <div class="tile" style="background-image:url('reserva-vs-old-ivy-08.jpg')"></div>
+    <div class="tile" style="background-image:url('plantel-de-sub-20-campeon-de-la-division.jpg')"></div>
+    <div class="tile" style="background-image:url('handball-femenino-15.jpg')"></div>
+    <div class="tile" style="background-image:url('sub18-17.jpg')"></div>
+    <div class="tile" style="background-image:url('mayores-vs-urunday-8vos-13.jpg')"></div>
+    <div class="tile" style="background-image:url('plantel-de-reserva-festejando-el-ascenso.jpg')"></div>
+    <div class="tile" style="background-image:url('sub20-vs-maristas-copa-12.jpg')"></div>
+    <div class="tile" style="background-image:url('futbol-femenino-2026-09.jpg')"></div>
+    <div class="tile" style="background-image:url('jornada-de-todas-las-categorias-del-club.jpg')"></div>
+    <div class="tile" style="background-image:url('handball-femenino-19.jpg')"></div>
+    <div class="tile" style="background-image:url('reserva-vs-old-ivy-12.jpg')"></div>
+    <div class="tile" style="background-image:url('planteles-de-mayores-y-sub-20-juntos-en-.jpg')"></div>
+    <div class="tile" style="background-image:url('mayores-vs-urunday-8vos-16.jpg')"></div>
+  </div>
   <div class="hero-scrim"></div>
   <div class="hero-inner container">
     <div class="hero-badge-row">
@@ -2158,7 +2210,7 @@
         <button type="button" class="gal-tab" data-cat="sub20" onclick="filterGaleria('sub20')">Fútbol Sub 20</button>
         <button type="button" class="gal-tab" data-cat="sub18" onclick="filterGaleria('sub18')">Fútbol Sub 18</button>
         <button type="button" class="gal-tab" data-cat="femenino" onclick="filterGaleria('femenino')">Fútbol Femenino</button>
-        <button type="button" class="gal-tab" data-cat="handball" onclick="filterGaleria('handball')">Handball Femenino</button>
+        <button type="button" class="gal-tab" data-cat="handball" onclick="filterGaleria('handball')">Handball</button>
         <button type="button" class="gal-tab" data-cat="reserva" onclick="filterGaleria('reserva')">Fútbol Reserva</button>
         <button type="button" class="gal-tab" data-cat="otras" onclick="filterGaleria('otras')">Otras</button>
       </div>
@@ -2260,7 +2312,7 @@
       <div class="section-head" style="margin-bottom:20px;">
         <div>
           <span class="kicker" style="display:block;margin-bottom:4px;">Fútbol Femenino &middot; 2026</span>
-          <h2 style="margin:0;">La Femenina en acción</h2>
+          <h2 style="margin:0;">Fútbol femenino en acción</h2>
         </div>
       </div>
       <div class="gallery-grid">
@@ -2316,7 +2368,7 @@
     <div class="container">
       <div class="section-head" style="margin-bottom:20px;">
         <div>
-          <span class="kicker" style="display:block;margin-bottom:4px;">Handball Femenino</span>
+          <span class="kicker" style="display:block;margin-bottom:4px;">Handball</span>
           <h2 style="margin:0;">Handball en acción</h2>
         </div>
       </div>
