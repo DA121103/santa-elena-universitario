@@ -584,119 +584,11 @@
     .formidable-photo{aspect-ratio:16/10;}
   }
 
-  /* ---------- Login modal ---------- */
-  .modal-overlay{
-    position:fixed;inset:0;background:rgba(6,10,20,.72);backdrop-filter:blur(2px);
-    display:flex;align-items:center;justify-content:center;z-index:80;padding:20px;
-  }
-  .modal-overlay.hidden{display:none;}
-  .modal-box{
-    background:var(--navy-800);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);width:100%;max-width:400px;padding:32px 30px 28px;position:relative;
-  }
-  .modal-close{
-    position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;
-    border:1px solid var(--line);background:none;color:var(--ink-faint);cursor:pointer;
-    display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;transition:color .15s ease, border-color .15s ease;
-  }
-  .modal-close:hover{color:var(--white);border-color:var(--gold);}
-  .modal-box .kicker{display:block;margin-bottom:6px;}
-  .modal-box h3{font-size:1.6rem;color:var(--white);text-transform:uppercase;font-family:'Barlow Condensed';font-weight:700;margin-bottom:6px;}
-  .modal-box p.prose{font-size:.86rem;margin-bottom:22px;}
-  .form-field{margin-bottom:16px;}
-  .form-field label{
-    display:block;font-family:'Barlow Condensed';font-weight:600;text-transform:uppercase;
-    letter-spacing:.05em;font-size:.72rem;color:var(--ink-faint);margin-bottom:6px;
-  }
-  .form-field input{
-    width:100%;background:var(--navy-900);border:1px solid var(--line);border-radius:var(--radius);
-    padding:11px 13px;color:var(--ink);font-size:.92rem;font-family:inherit;transition:border-color .15s ease;
-  }
-  .form-field input:focus{outline:none;border-color:var(--gold);}
-  .form-field input::placeholder{color:var(--ink-faint);}
-  .modal-box .btn{width:100%;justify-content:center;margin-top:6px;border:none;cursor:pointer;}
-  .modal-note{font-size:.74rem;color:var(--ink-faint);margin-top:16px;line-height:1.5;}
-
-  /* ---------- Player panel ---------- */
-  .jp-hero{background:var(--navy-800);border-bottom:1px solid var(--line);}
-  .jp-welcome{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
-  .jp-badge{
-    display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;
-    border:2px solid var(--gold);color:var(--gold-bright);font-family:'Bebas Neue';font-size:1.5rem;flex-shrink:0;
-  }
-  .jp-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:8px;}
-  .jp-col{display:flex;flex-direction:column;gap:22px;}
-  .jp-card{background:var(--navy-900);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;}
-  .jp-card h3{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;font-size:1rem;color:var(--white);letter-spacing:.03em;margin-bottom:16px;}
-  .jp-list{list-style:none;display:flex;flex-direction:column;gap:0;}
-  .jp-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;}
-  .jp-list li:last-child{border-bottom:none;padding-bottom:0;}
-  .jp-list li:first-child{padding-top:0;}
-  .jp-list .jp-day{color:var(--ink-faint);font-family:'Barlow Condensed';font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;min-width:110px;}
-  .jp-list .jp-what{color:var(--ink);flex:1;}
+  /* ---------- Historial / stat tiles (reutilizado en Estadísticas) ---------- */
   .jp-stats-row{display:flex;gap:14px;flex-wrap:wrap;}
   .jp-stat{flex:1;min-width:90px;background:var(--navy-800);border-radius:var(--radius);padding:14px 12px;text-align:center;}
   .jp-stat b{display:block;font-family:'Bebas Neue';font-size:1.7rem;color:var(--gold-bright);}
   .jp-stat span{font-size:.68rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}
-  .jp-msg{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);}
-  .jp-msg:last-child{border-bottom:none;padding-bottom:0;}
-  .jp-msg:first-child{padding-top:0;}
-  .jp-msg-head{display:flex;justify-content:space-between;font-family:'Barlow Condensed';font-size:.74rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px;}
-  .jp-msg p{font-size:.86rem;color:var(--ink-dim);line-height:1.5;margin:0;}
-  .jp-citation-msg{
-    background:var(--navy-800);border:1px solid var(--line);border-radius:var(--radius);
-    padding:14px 16px;font-size:.88rem;color:var(--ink);line-height:1.5;margin-bottom:16px;
-  }
-  .jp-squad{
-    list-style:none;counter-reset:squad;display:grid;grid-template-columns:1fr 1fr;
-    gap:0 18px;padding:0;margin:0;
-  }
-  .jp-squad li{
-    counter-increment:squad;display:flex;align-items:baseline;gap:9px;
-    padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;color:var(--ink);
-  }
-  .jp-squad li::before{
-    content:counter(squad);font-family:'Barlow Condensed';font-weight:700;color:var(--gold-bright);
-    font-size:.76rem;min-width:16px;
-  }
-  @media (max-width:520px){
-    .jp-squad{grid-template-columns:1fr;}
-  }
-  @media (max-width:860px){
-    .jp-grid{grid-template-columns:1fr;}
-  }
-
-  /* ---------- Hincha panel ---------- */
-  .hin-sorteo{
-    background:linear-gradient(135deg, var(--navy-800), var(--navy-900));
-    border:1px solid var(--gold);border-radius:var(--radius);padding:26px 28px;
-    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
-  }
-  .hin-sorteo-tag{
-    display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed';font-weight:700;
-    text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:var(--gold-bright);margin-bottom:8px;
-  }
-  .hin-sorteo h3{font-size:1.5rem;color:var(--white);text-transform:none;font-family:'Barlow Condensed';font-weight:700;margin-bottom:6px;}
-  .hin-sorteo p{font-size:.86rem;color:var(--ink-dim);margin:0;}
-  .hin-sorteo .btn{white-space:nowrap;border:none;cursor:pointer;}
-  .hin-sorteo .btn:disabled{opacity:.65;cursor:default;}
-  .hin-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-  .hin-gallery .g-item{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;}
-  .hin-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease;}
-  .hin-gallery .g-item:hover img{transform:scale(1.05);}
-  .hin-benefits{list-style:none;display:flex;flex-direction:column;gap:0;}
-  .hin-benefits li{
-    display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);
-    font-size:.88rem;color:var(--ink-dim);line-height:1.4;
-  }
-  .hin-benefits li:last-child{border-bottom:none;padding-bottom:0;}
-  .hin-benefits li:first-child{padding-top:0;}
-  .hin-benefits li::before{
-    content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;
-  }
-  @media (max-width:640px){
-    .hin-gallery{grid-template-columns:repeat(2,1fr);}
-  }
 
   /* ---------- Salón de la Fama ---------- */
   .legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
@@ -757,19 +649,6 @@
     .legend-grid{grid-template-columns:1fr;}
     .legend-stats-row{grid-template-columns:repeat(4,1fr);}
   }
-
-  /* ---------- Portals ---------- */
-  .portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-  .portal-card{
-    position:relative;padding:36px 32px;border-radius:var(--radius);overflow:hidden;
-    min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
-    border:1px solid var(--line);
-  }
-  .portal-card.jugadores{background:linear-gradient(160deg,var(--navy-800),var(--navy-950) 82%);}
-  .portal-card.hinchada{background:linear-gradient(160deg,#1e3a2b,var(--navy-950) 82%);}
-  .portal-card h3{font-size:1.95rem;color:var(--white);text-transform:uppercase;}
-  .portal-card p{color:var(--ink-dim);font-size:.94rem;max-width:36ch;line-height:1.55;}
-  .portal-card .link-arrow{margin-top:4px;}
 
   /* ---------- Socios ---------- */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
@@ -958,7 +837,7 @@
     .nav-actions .btn{padding:7px 10px;font-size:.66rem;}
   }
   @media (max-width:860px){
-    .news-grid, .portal-grid, .plans, .match-wrap, .about-wrap, .footer-top, .archivos-grid, .archivos-stats-grid, .fichajes-grid{grid-template-columns:1fr;}
+    .news-grid, .plans, .match-wrap, .about-wrap, .footer-top, .archivos-grid, .archivos-stats-grid, .fichajes-grid{grid-template-columns:1fr;}
     .fixture-day{flex:1 1 100%;max-width:100%;min-width:0;}
     .breaking-feature{flex-direction:column;}
     .breaking-photo{flex:0 0 auto;max-width:100%;}
@@ -1019,13 +898,13 @@
     </nav>
     <div class="nav-actions">
       <div class="nav-social">
-        <a href="https://www.instagram.com/santaelenau/" target="_blank" rel="noopener" aria-label="Instagram del club" title="Instagram">
+        <a href="https://www.instagram.com/santaelenau/" target="_blank" rel="noopener noreferrer" aria-label="Instagram del club" title="Instagram">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
         </a>
-        <a href="https://www.facebook.com/santauniversitario/?locale=es_LA" target="_blank" rel="noopener" aria-label="Facebook del club" title="Facebook">
+        <a href="https://www.facebook.com/santauniversitario/?locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook del club" title="Facebook">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 8h-2a2 2 0 0 0-2 2v10M8 13h6"/><path d="M15 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V8Z"/></svg>
         </a>
-        <a href="https://x.com/SantaElenaU" target="_blank" rel="noopener" aria-label="X del club" title="X">
+        <a href="https://x.com/SantaElenaU" target="_blank" rel="noopener noreferrer" aria-label="X del club" title="X">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
       </div>
@@ -1088,6 +967,7 @@
       <div class="hero-badge-text">
         <span class="kicker">Club Santa Elena Universitario</span>
         <span class="hero-pill">Liga Universitaria de Deportes</span>
+        <span class="hero-pill" style="margin-top:2px;">Fundado el 22 de marzo de 2010</span>
       </div>
     </div>
     <h1>Un solo<br><em>escudo.</em></h1>
@@ -1099,7 +979,7 @@
     <div class="hero-stats">
       <div class="hero-stat"><b class="tabnum">2010</b><span>Fundación</span></div>
       <div class="hero-stat"><b class="tabnum">7</b><span>Categorías</span></div>
-      <div class="hero-stat"><b class="tabnum">4x</b><span>Campeón</span></div>
+      <div class="hero-stat"><b class="tabnum">5x</b><span>Campeón</span></div>
     </div>
   </div>
   <a href="#fixture" class="hero-scroll">
@@ -1385,21 +1265,22 @@
   <div class="container">
     <div class="about-wrap">
       <div>
-        <span class="kicker">Desde 2010</span>
+        <span class="kicker">Desde el 22 de marzo de 2010</span>
         <h2 style="font-size:clamp(2.1rem,4.2vw,3.2rem);color:var(--white);text-transform:uppercase;margin-top:8px;">Nuestra historia</h2>
-        <p class="prose" style="margin-top:18px;">Santa Elena Universitario se fundó en 2010, por un grupo de ex alumnos del Colegio Santa Elena que querían mantener vivo el equipo con el que habían crecido jugando. Con los años se sumaron las divisiones formativas, el fútbol femenino, el handball y una hinchada que no falta a una fecha.</p>
+        <p class="prose" style="margin-top:18px;">Santa Elena Universitario se fundó el 22 de marzo de 2010, por un grupo de ex alumnos del Colegio Santa Elena que querían mantener vivo el equipo con el que habían crecido jugando. Con los años se sumaron las divisiones formativas, el fútbol femenino, el handball y una hinchada que no falta a una fecha.</p>
         <div class="champ-row">
           <span class="stars">
             <svg viewBox="0 0 24 24"><path d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.8 5.4 21.3l1.5-7.4L1.3 8.8l7.5-.9z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.8 5.4 21.3l1.5-7.4L1.3 8.8l7.5-.9z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.8 5.4 21.3l1.5-7.4L1.3 8.8l7.5-.9z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.8 5.4 21.3l1.5-7.4L1.3 8.8l7.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.8 5.4 21.3l1.5-7.4L1.3 8.8l7.5-.9z"/></svg>
           </span>
-          <b>4x Campeón</b>
-          <span class="tabnum">2012 · 2018 · 2019 · 2021</span>
+          <b>5x Campeón</b>
+          <span class="tabnum">2012 · 2018 · 2019 · 2021 · 2025</span>
         </div>
         <div class="about-stats">
-          <div class="stat"><b class="tabnum">2010</b><span>Fundación</span></div>
+          <div class="stat"><b class="tabnum">22/3/2010</b><span>Fundación</span></div>
           <div class="stat"><b class="tabnum">7</b><span>Categorías</span></div>
         </div>
         <button type="button" class="link-arrow" style="margin-top:18px;" onclick="showSalonFama(); return false;">Ver Salón de la Fama</button>
@@ -1438,19 +1319,19 @@
       <h2>Sponsors</h2>
     </div>
     <div class="sponsors-grid">
-      <a class="sponsor-card" href="https://transportespenino.com/" target="_blank" rel="noopener">
+      <a class="sponsor-card" href="https://transportespenino.com/" target="_blank" rel="noopener noreferrer">
         <img src="mudanzas-penino-capital-e-interior.jpg" alt="Mudanzas Penino, capital e interior" loading="lazy">
         <span>Mudanzas Penino</span>
       </a>
-      <a class="sponsor-card" href="https://beiroaycia.uy/" target="_blank" rel="noopener">
+      <a class="sponsor-card" href="https://beiroaycia.uy/" target="_blank" rel="noopener noreferrer">
         <img src="beiroa-y-cia-importadores.jpg" alt="Beiroa y Cía. Importadores" loading="lazy">
         <span>Beiroa y Cía.</span>
       </a>
-      <a class="sponsor-card" href="https://www.limol.com.uy/" target="_blank" rel="noopener">
+      <a class="sponsor-card" href="https://www.limol.com.uy/" target="_blank" rel="noopener noreferrer">
         <img src="limol.jpg" alt="Limol" loading="lazy">
         <span>Limol</span>
       </a>
-      <a class="sponsor-cta" href="https://wa.me/59898216375?text=Hola%2C%20me%20interesa%20ser%20sponsor%20de%20Santa%20Elena%20Universitario.%20%C2%BFMe%20pueden%20pasar%20informaci%C3%B3n%20sobre%20las%20propuestas%20disponibles%3F" target="_blank" rel="noopener">
+      <a class="sponsor-cta" href="https://wa.me/59898216375?text=Hola%2C%20me%20interesa%20ser%20sponsor%20de%20Santa%20Elena%20Universitario.%20%C2%BFMe%20pueden%20pasar%20informaci%C3%B3n%20sobre%20las%20propuestas%20disponibles%3F" target="_blank" rel="noopener noreferrer">
         <b>¿Querés ser sponsor?</b>
         <span>Escribinos por WhatsApp &rarr;</span>
       </a>
@@ -1478,13 +1359,13 @@
         </div>
         <p class="prose"><span class="kicker" style="display:block;margin-bottom:4px;">Barrio Buceo</span>Complejo Arrayanes<br>Ex alumn@s del Colegio Santa Elena<br>Montevideo, Uruguay.</p>
         <div class="social-row">
-          <a href="https://www.instagram.com/santaelenau/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <a href="https://www.instagram.com/santaelenau/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
           </a>
-          <a href="https://www.facebook.com/santauniversitario/?locale=es_LA" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+          <a href="https://www.facebook.com/santauniversitario/?locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 8h-2a2 2 0 0 0-2 2v10M8 13h6"/><path d="M15 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V8Z"/></svg>
           </a>
-          <a href="https://x.com/SantaElenaU" target="_blank" rel="noopener" aria-label="X" title="X">
+          <a href="https://x.com/SantaElenaU" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
         </div>
@@ -1510,68 +1391,13 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Club Santa Elena Universitario</span>
-      <a class="footer-wa" href="https://wa.me/59898216375" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+      <a class="footer-wa" href="https://wa.me/59898216375" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.29 4.9L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.72 14.15c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.3-1.62-.59-2.84-1.23-4.7-4.1-4.84-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.38.24-.27.53-.33.71-.33h.51c.16 0 .38-.02.59.45.24.55.81 1.9.88 2.04.07.14.11.3.02.48-.09.19-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.27.38-.22.63-.13.26.09 1.63.77 1.91.91.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
         Escribinos por WhatsApp
       </a>
     </div>
   </div>
 </footer>
-</div>
-
-<div class="modal-overlay hidden" id="jugadorModal" onclick="if(event.target===this) closeJugadorLogin();">
-  <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeJugadorLogin()" aria-label="Cerrar">&times;</button>
-    <span class="kicker">Acceso jugadores</span>
-    <h3>Ingresá a tu panel</h3>
-    <p class="prose">Ingresá tu número de CI y tu dorsal para acceder a citaciones, planificación y estado físico.</p>
-    <form id="jugadorForm" onsubmit="return submitJugadorLogin(event);">
-      <div class="form-field">
-        <label for="jpCi">Número de CI</label>
-        <input type="text" id="jpCi" name="ci" placeholder="Ej: 5.123.456-7" inputmode="numeric" required>
-      </div>
-      <div class="form-field">
-        <label for="jpDorsal">Dorsal</label>
-        <input type="text" id="jpDorsal" name="dorsal" placeholder="Ej: 7" inputmode="numeric" required maxlength="3">
-      </div>
-      <div class="form-field">
-        <label for="jpCategoria">Categoría</label>
-        <input type="text" id="jpCategoria" name="categoria" placeholder="Ej: Mayores" list="jpCategoriaOptions" required>
-        <datalist id="jpCategoriaOptions">
-          <option value="Mayores">
-          <option value="Reserva">
-          <option value="Sub 20">
-          <option value="Sub 18">
-          <option value="Sub 16">
-          <option value="Fútbol Femenino">
-          <option value="Handball">
-        </datalist>
-      </div>
-      <button type="submit" class="btn btn-gold">Ingresar</button>
-    </form>
-    <p class="modal-note">Vista de muestra: cualquier CI y dorsal te muestran un panel de ejemplo. En la versión final cada jugador va a ver su información real.</p>
-  </div>
-</div>
-
-<div class="modal-overlay hidden" id="hinchaModal" onclick="if(event.target===this) closeHinchaLogin();">
-  <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeHinchaLogin()" aria-label="Cerrar">&times;</button>
-    <span class="kicker">Acceso hinchada</span>
-    <h3>Ingresá a tu panel</h3>
-    <p class="prose">Ingresá tu número de CI y tu número de socio para acceder a sorteos, fotos y beneficios de la hinchada.</p>
-    <form id="hinchaForm" onsubmit="return submitHinchaLogin(event);">
-      <div class="form-field">
-        <label for="hnCi">Número de CI</label>
-        <input type="text" id="hnCi" name="ci" placeholder="Ej: 5.123.456-7" inputmode="numeric" required>
-      </div>
-      <div class="form-field">
-        <label for="hnSocio">Número de socio</label>
-        <input type="text" id="hnSocio" name="socio" placeholder="Ej: 214" inputmode="numeric" required maxlength="6">
-      </div>
-      <button type="submit" class="btn btn-gold">Ingresar</button>
-    </form>
-    <p class="modal-note">Vista de muestra: cualquier CI y número de socio te muestran un panel de ejemplo. En la versión final cada socio va a ver su información real.</p>
-  </div>
 </div>
 
 <div id="view-archivos" style="display:none;">
@@ -1756,7 +1582,7 @@
         <span class="kicker">Club Santa Elena Universitario</span>
         <h1>Estadísticas</h1>
         <p class="prose">Rankings año a año desde 2010: partidos jugados, minutos, goles y tarjetas rojas. Elegí un año o mirá el acumulado histórico. La temporada <strong>2026</strong> se actualiza todos los miércoles con los datos más recientes de cada categoría.</p>
-        <p class="prose" style="margin-top:14px;">¿Querés ver las estadísticas completas y actualizadas al día (todas las temporadas, todas las categorías, records y más)? Entrá a <a href="https://lud-stats.vercel.app/teams/40" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:8px;">Ver estadísticas completas en LUD →</a></p>
+        <p class="prose" style="margin-top:14px;">¿Querés ver las estadísticas completas y actualizadas al día (todas las temporadas, todas las categorías, records y más)? Entrá a <a href="https://lud-stats.vercel.app/teams/40" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="margin-top:8px;">Ver estadísticas completas en LUD →</a></p>
       </div>
     </div>
   </section>
@@ -1807,168 +1633,6 @@
   <footer class="archivos-footer">
     <div class="container">
       <button type="button" class="link-arrow" onclick="showHome()">&larr; Volver al inicio</button>
-      <span>© 2026 Club Santa Elena Universitario</span>
-    </div>
-  </footer>
-</div>
-
-<div id="view-jugador-panel" style="display:none;">
-  <section class="jp-hero archivos-hero">
-    <div class="container">
-      <button type="button" class="link-arrow archivos-back" onclick="logoutJugador()">&larr; Cerrar sesión</button>
-      <div class="jp-welcome" style="margin-top:18px;">
-        <div style="display:flex;align-items:center;gap:16px;">
-          <span class="jp-badge" id="jpBadgeNum">7</span>
-          <div>
-            <span class="kicker">Panel de jugador</span>
-            <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--white);text-transform:uppercase;margin-top:4px;">Hola, dorsal <span id="jpWelcomeNum">7</span></h1>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="jp-grid">
-        <div class="jp-col">
-          <div class="jp-card">
-            <h3>Última citación</h3>
-            <p class="jp-citation-msg" id="jpCitationMsg">Buenas! Plantel para mañana vs Poco Sitio, 8:15 hs, Complejo UCU</p>
-            <ol class="jp-squad" id="jpSquadList"></ol>
-          </div>
-
-          <div class="jp-card">
-            <h3>Planificación de entrenamientos</h3>
-            <ul class="jp-list">
-              <li><span class="jp-day">Lunes</span><span class="jp-what">Libre / Descanso</span></li>
-              <li><span class="jp-day">Martes 20:00</span><span class="jp-what">Alcobendas — Regenerativo + técnica</span></li>
-              <li><span class="jp-day">Miércoles 20:00</span><span class="jp-what">Canteros — Físico, resistencia</span></li>
-              <li><span class="jp-day">Jueves 20:15</span><span class="jp-what">Arrayanes (cancha de 11) — Táctico y fútbol</span></li>
-              <li><span class="jp-day">Viernes</span><span class="jp-what">Individual — Activación de fibras rápidas</span></li>
-            </ul>
-          </div>
-
-          <div class="jp-card">
-            <h3>Mensajes del cuerpo técnico</h3>
-            <div class="jp-msg">
-              <div class="jp-msg-head"><span>Cuerpo técnico</span><span>Hoy</span></div>
-              <p>Recuerden traer el consentimiento firmado para el viaje del próximo fin de semana. Cualquier duda, hablamos el martes en el entrenamiento.</p>
-            </div>
-            <div class="jp-msg">
-              <div class="jp-msg-head"><span>Preparador físico</span><span>Ayer</span></div>
-              <p>Los que arrastran alguna molestia, lleguen 15 minutos antes el martes para hacer trabajo preventivo aparte.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="jp-col">
-          <div class="jp-card">
-            <h3>Estado físico</h3>
-            <div class="jp-stats-row">
-              <div class="jp-stat"><b>9</b><span>PJ</span></div>
-              <div class="jp-stat"><b>746</b><span>Minutos</span></div>
-              <div class="jp-stat"><b>2</b><span>Goles</span></div>
-              <div class="jp-stat"><b>0</b><span>T. rojas</span></div>
-            </div>
-            <p class="prose" style="margin-top:16px;font-size:.84rem;">Próxima evaluación física: <strong>miércoles 9/9</strong>.</p>
-          </div>
-
-          <div class="jp-card">
-            <h3>Datos personales</h3>
-            <ul class="jp-list">
-              <li><span class="jp-what">Categoría</span><span class="jp-day" id="jpCatOut">Mayores</span></li>
-              <li><span class="jp-what">Dorsal</span><span class="jp-day" id="jpDorsalOut">7</span></li>
-              <li><span class="jp-what">CI</span><span class="jp-day" id="jpCiOut">—</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <p class="stats-note" style="margin-top:26px;">Vista de muestra con datos de ejemplo — el panel real de cada jugador va a mostrar su información personal, citaciones y planificación actualizadas por el cuerpo técnico.</p>
-    </div>
-  </section>
-
-  <footer class="archivos-footer">
-    <div class="container">
-      <button type="button" class="link-arrow" onclick="logoutJugador()">&larr; Cerrar sesión</button>
-      <span>© 2026 Club Santa Elena Universitario</span>
-    </div>
-  </footer>
-</div>
-
-<div id="view-hincha-panel" style="display:none;">
-  <section class="jp-hero archivos-hero">
-    <div class="container">
-      <button type="button" class="link-arrow archivos-back" onclick="logoutHincha()">&larr; Cerrar sesión</button>
-      <div class="jp-welcome" style="margin-top:18px;">
-        <div style="display:flex;align-items:center;gap:16px;">
-          <span class="jp-badge" id="hnBadgeNum">#</span>
-          <div>
-            <span class="kicker">Panel de hincha</span>
-            <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--white);text-transform:uppercase;margin-top:4px;">Hola, socio <span id="hnWelcomeNum">—</span></h1>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="hin-sorteo" style="margin-bottom:22px;">
-        <div>
-          <span class="hin-sorteo-tag">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v9H4v-9M2 7h20v5H2z"/><path d="M12 22V7M12 7c-1.5-4-6-4-6-1s4.5 3 6 1zM12 7c1.5-4 6-4 6-1s-4.5 3-6 1z"/></svg>
-            Sorteo activo
-          </span>
-          <h3>Camiseta oficial 2026</h3>
-          <p>Participá con tu número de socio. Sorteamos el viernes 4/9 en vivo por Instagram.</p>
-        </div>
-        <button type="button" class="btn btn-gold" id="hnSorteoBtn" onclick="participarSorteo()">Participar</button>
-      </div>
-
-      <div class="jp-grid">
-        <div class="jp-col">
-          <div class="jp-card">
-            <h3>Los trapos de la hinchada</h3>
-            <div class="hin-gallery">
-              <div class="g-item"><img src="hincha-colgando-el-trapo-del-club.jpg" alt="Hincha colgando el trapo del club" loading="lazy"></div>
-              <div class="g-item"><img src="hincha-llevando-el-trapo-antes-del-parti.jpg" alt="Hincha llevando el trapo antes del partido" loading="lazy"></div>
-              <div class="g-item"><img src="hinchas-colgando-los-trapos-entre-risas.jpg" alt="Hinchas colgando los trapos entre risas" loading="lazy"></div>
-              <div class="g-item"><img src="detalle-del-trapo-del-club.jpg" alt="Detalle del trapo del club" loading="lazy"></div>
-              <div class="g-item"><img src="hincha-con-su-hijo-en-la-cancha.jpg" alt="Hincha con su hijo en la cancha" loading="lazy"></div>
-              <div class="g-item"><img src="mate-en-la-tribuna.jpg" alt="Mate en la tribuna" loading="lazy"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="jp-col">
-          <div class="jp-card">
-            <h3>Beneficios de socio</h3>
-            <ul class="hin-benefits">
-              <li>Sorteos exclusivos de indumentaria oficial todos los meses.</li>
-              <li>2x1 en la cantina los días de partido en cancha propia.</li>
-              <li>Acceso prioritario a la tribuna techada.</li>
-              <li>Descuentos en la cuota para socios que llevan la campaña.</li>
-              <li>Grupo de WhatsApp con novedades y organización de la hinchada.</li>
-            </ul>
-          </div>
-
-          <div class="jp-card">
-            <h3>Datos personales</h3>
-            <ul class="jp-list">
-              <li><span class="jp-what">N° de socio</span><span class="jp-day" id="hnSocioOut">—</span></li>
-              <li><span class="jp-what">CI</span><span class="jp-day" id="hnCiOut">—</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <p class="stats-note" style="margin-top:26px;">Vista de muestra con datos de ejemplo — el panel real de cada socio va a mostrar sus sorteos, beneficios y novedades actualizadas por el club.</p>
-    </div>
-  </section>
-
-  <footer class="archivos-footer">
-    <div class="container">
-      <button type="button" class="link-arrow" onclick="logoutHincha()">&larr; Cerrar sesión</button>
       <span>© 2026 Club Santa Elena Universitario</span>
     </div>
   </footer>
@@ -2583,7 +2247,7 @@
     });
   })();
 
-  var ALL_VIEWS = ['view-archivos', 'view-estadisticas', 'view-jugador-panel', 'view-hincha-panel', 'view-salon-fama', 'view-cuerpo-tecnico', 'view-novedades', 'view-directiva', 'view-formidables', 'view-galeria'];
+  var ALL_VIEWS = ['view-archivos', 'view-estadisticas', 'view-salon-fama', 'view-cuerpo-tecnico', 'view-novedades', 'view-directiva', 'view-formidables', 'view-galeria'];
   function hideAllViews(){
     ALL_VIEWS.forEach(function(id){ document.getElementById(id).style.display = 'none'; });
   }
@@ -2674,97 +2338,6 @@
     document.getElementById('view-formidables').style.display = 'block';
     window.scrollTo(0, 0);
   }
-  function openJugadorLogin(){
-    document.getElementById('jugadorModal').classList.remove('hidden');
-  }
-  function closeJugadorLogin(){
-    document.getElementById('jugadorModal').classList.add('hidden');
-  }
-  var CATEGORY_DATA = {
-    mayores: {
-      label: 'Mayores',
-      citation: 'Buenas! Plantel para mañana vs Poco Sitio, 8:15 hs. Complejo UCU',
-      squad: ['Tano','Pili','Morales','Gastón','Verdias','Pepi','Nacho','Leandro Pérez','Pablo','Primo','Caco','Juanga','Mathi','Pulga','Codina','Nahuel López','Fabri','Cristian Viera','Santi Ribeiro','Gatillo']
-    },
-    reserva: {
-      label: 'Reserva',
-      citation: 'Buenas tardes! Plantel para mañana, 10:20 hs. Arrayanes',
-      squad: ['Nacho (sub 18)','Morales','Nacho','Pica','Chori','Joaco','Reca','Manu','Juanga','Emi','Fabri','Pata','Pache','Juan Diego','Aguilera']
-    }
-  };
-  function normalizeCat(text){
-    return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
-  }
-  function submitJugadorLogin(evt){
-    evt.preventDefault();
-    var ci = document.getElementById('jpCi').value.trim();
-    var dorsal = document.getElementById('jpDorsal').value.trim();
-    var catInput = document.getElementById('jpCategoria').value.trim();
-    if(!ci || !dorsal || !catInput){ return false; }
-    var catKey = normalizeCat(catInput);
-    var catData = CATEGORY_DATA[catKey];
-    document.getElementById('jpBadgeNum').textContent = dorsal;
-    document.getElementById('jpWelcomeNum').textContent = dorsal;
-    document.getElementById('jpDorsalOut').textContent = dorsal;
-    document.getElementById('jpCiOut').textContent = ci;
-    document.getElementById('jpCatOut').textContent = catData ? catData.label : catInput;
-    var msgEl = document.getElementById('jpCitationMsg');
-    var squadEl = document.getElementById('jpSquadList');
-    if(catData){
-      msgEl.textContent = catData.citation;
-      squadEl.innerHTML = catData.squad.map(function(name){ return '<li>' + name + '</li>'; }).join('');
-    } else {
-      msgEl.textContent = 'Todavía no hay una citación cargada para esta categoría — vista de muestra.';
-      squadEl.innerHTML = '';
-    }
-    closeJugadorLogin();
-    document.getElementById('jugadorForm').reset();
-    document.getElementById('view-home').style.display = 'none';
-    hideAllViews();
-    document.getElementById('view-jugador-panel').style.display = 'block';
-    window.scrollTo(0, 0);
-    return false;
-  }
-  function logoutJugador(){
-    showHome();
-  }
-  function openHinchaLogin(){
-    document.getElementById('hinchaModal').classList.remove('hidden');
-  }
-  function closeHinchaLogin(){
-    document.getElementById('hinchaModal').classList.add('hidden');
-  }
-  function submitHinchaLogin(evt){
-    evt.preventDefault();
-    var ci = document.getElementById('hnCi').value.trim();
-    var socio = document.getElementById('hnSocio').value.trim();
-    if(!ci || !socio){ return false; }
-    document.getElementById('hnBadgeNum').textContent = '#' + socio;
-    document.getElementById('hnWelcomeNum').textContent = socio;
-    document.getElementById('hnSocioOut').textContent = socio;
-    document.getElementById('hnCiOut').textContent = ci;
-    var sorteoBtn = document.getElementById('hnSorteoBtn');
-    sorteoBtn.textContent = 'Participar';
-    sorteoBtn.disabled = false;
-    closeHinchaLogin();
-    document.getElementById('hinchaForm').reset();
-    document.getElementById('view-home').style.display = 'none';
-    hideAllViews();
-    document.getElementById('view-hincha-panel').style.display = 'block';
-    window.scrollTo(0, 0);
-    return false;
-  }
-  function logoutHincha(){
-    showHome();
-  }
-  function participarSorteo(){
-    var btn = document.getElementById('hnSorteoBtn');
-    btn.textContent = '¡Ya estás participando!';
-    btn.disabled = true;
-  }
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ closeJugadorLogin(); closeHinchaLogin(); }
-  });
   (function(){
     var homeLinks = document.querySelectorAll('#navLinks a[href^="#"]:not([href="#"])');
     homeLinks.forEach(function(a){
@@ -3677,7 +3250,7 @@
           '<div class="lastmatch-events">' +
             m.events.map(function(e){ return '<span' + (e.rc ? ' class="rc"' : '') + '>' + (e.rc ? '🟥' : '⚽') + ' ' + e.min + ' ' + e.text + '</span>'; }).join('') +
           '</div>' +
-          '<a href="' + m.link + '" target="_blank" rel="noopener" class="link-arrow">Ver en LUD ↗</a>' +
+          '<a href="' + m.link + '" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver en LUD ↗</a>' +
         '</div>' +
       '</div>';
     }
